@@ -1,6 +1,23 @@
+# CURRENT VERSION OF THE SOURCE (as of July 2025) *******************************
+
+# SOURCE CONTENT : EDGAR GHG 2024 database
+
+# HOW TO UPDATE THIS SOURCE ?
+
+# link : https://edgar.jrc.ec.europa.eu/dataset_ghg2024 
+
+# In "Annual totals by sector and country (1970-2023)", download the following files (.xlsx) :
+# - EDGAR CH4
+# - IEA-EDGAR CO2
+# - EDGAR F-gases grouped in CO2eq
+# - EDGAR N2O
+
+
+# PREVIOUS VERSION OF THE SOURCE ***********************************************
+
 # SOURCE CONTENT : EDGAR 8.0 database
 
-# HOW TO UPDATE THIS SOURCE ? **************************************************
+# HOW TO UPDATE THIS SOURCE ?
 
 # link : https://edgar.jrc.ec.europa.eu/dataset_ghg80
 
@@ -20,13 +37,13 @@ df_edgar_countries <- read_xlsx("resources/nomenclatures.xlsx", "edgar_countries
 
 # ------------------------------ LOAD SOURCE -----------------------------------
 
-df_edgar_emissions_CO2 <- read_xlsx(paste0(local_path_sources, "/EDGAR/IEA_EDGAR_CO2_1970_2022.xlsx"),
+df_edgar_emissions_CO2 <- read_xlsx(paste0(local_path_sources, "/EDGAR/IEA_EDGAR_CO2_1970_2023.xlsx"),
                                     sheet = "IPCC 2006", skip = 9)
-df_edgar_emissions_CH4 <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_CH4_1970_2022.xlsx"),
+df_edgar_emissions_CH4 <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_CH4_1970_2023.xlsx"),
                                     sheet = "IPCC 2006", skip = 9)
-df_edgar_emissions_N2O <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_N2O_1970_2022.xlsx"),
+df_edgar_emissions_N2O <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_N2O_1970_2023.xlsx"),
                                     sheet = "IPCC 2006", skip = 9)
-df_edgar_emissions_GF <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_F-gases_AR5g_1990_2022.xlsx"),
+df_edgar_emissions_GF <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_AR5g_F-gases_1990_2023.xlsx"),
                                    sheet = "IPCC 2006", skip = 9)
 
 df_edgar_emissions_raw <- bind_rows(df_edgar_emissions_CO2,

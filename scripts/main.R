@@ -59,7 +59,7 @@ source("scripts/3_tests/comparison_with_eurostat_own_estimates.R")
 clean_global_env()
 
 
-# 7. [Methodological work]  Variant AEAs based on PRIMAP database --------------
+# 7. [For methodological work]  Variant AEAs based on PRIMAP database ----------
 
 source("scripts/4_primap_variant/1_expand_PRIMAP_to_same_CRF_level_of_detail_than_EDGAR.R")
 clean_global_env()

@@ -20,7 +20,11 @@
 
 # ------------------------------- PARAMETERS -----------------------------------
 
-vc_gas_types_detailled <- c("Co2", "CH4", "N2O", "HFC", "PFC", "NF3", "SF6")
+vc_gas_types_detailled_2025_June_version <- c("CO2", "CH4", "N2O", "HFC", "PFC", "NF3", "SF6")
+vc_xlsx_ranges_2025_June_version <- c("AA7:FC42", "AA8:FC43", "AA8:FC43", "AA8:FC43", "AA8:FC43", "AA8:FC43", "AA8:FC43")
+
+# vc_gas_types_detailled_2024_October_version <- c("Co2", "CH4", "N2O", "HFC", "PFC", "NF3", "SF6") # only difference was the lowercase 'o' in Co2
+
 ch4_gwp_gb_official_aea <- 28
 n2o_gwp_gb_official_aea <- 265
 
@@ -32,9 +36,33 @@ df_bridge_a64_to_AEA_uk <- read_xlsx("resources/bridge_a64_to_AEA_uk.xlsx")
 
 # ----------------------- LOAD FUNCTION (from XLSX) ----------------------------
 
-load_gb_official_aea_from_xlsx <- function(gas_type_g) {
+# June 2025 file : the table of interest starts at row 7, column 27 
+
+load_gb_official_aea_from_xlsx_2025_June_version <- function(gas_type_g, xlsx_range_r) {
   
-  df_gb_official_aea <- read_xlsx(paste0(local_path_sources, "/AEA_great_britain/provisionalatmoshpericemissionsghg.xlsx"),
+  df_gb_official_aea <- read_xlsx(paste0(local_path_sources, "/AEA_great_britain/05atmoshpericemissionsghg.xlsx"),
+                                  sheet = gas_type_g,
+                                  range = xlsx_range_r) %>%
+    # basic formatting
+    rename(time_period = `SIC(07) group`) %>%
+    filter(time_period != "Industry name") %>%
+    # pivot ISIC groups to rows
+    mutate(across(!time_period, as.character)) %>%
+    pivot_longer(!time_period, names_to = "sic_07_group", values_to = "ghg_emission") %>%
+    mutate(ghg_emission = as.numeric(ghg_emission),
+           ghg_emission = replace_na(ghg_emission, 0), # Here we interpret 'low' as 0
+           sic_a88 = case_when(sic_07_group %in% c("100", "101") ~ sic_07_group,
+                               TRUE ~ str_sub(sic_07_group, 1, 2))) %>%
+    # add gas_type information
+    mutate(gas_type = toupper(gas_type_g))
+  
+}
+
+# October 2024 file : the table of interest starts at row 44, column 1
+
+load_gb_official_aea_from_xlsx_2024_October_version <- function(gas_type_g) {
+  
+  df_gb_official_aea <- read_xlsx(paste0(local_path_sources, "/AEA_great_britain/05atmoshpericemissionsghg.xlsx"),
                                   sheet = gas_type_g,
                                   skip = 44) %>%
     # basic formatting
@@ -53,7 +81,9 @@ load_gb_official_aea_from_xlsx <- function(gas_type_g) {
 
 # ------------------------------- LOAD CALL ------------------------------------
 
-df_gb_official_aea_raw <- map(vc_gas_types_detailled, load_gb_official_aea_from_xlsx) %>%
+df_gb_official_aea_raw <- map2(vc_gas_types_detailled_2025_June_version,
+                               vc_xlsx_ranges_2025_June_version,
+                               load_gb_official_aea_from_xlsx_2025_June_version) %>%
   list_rbind()
 
 # ------------------------------ FORMATTING ------------------------------------

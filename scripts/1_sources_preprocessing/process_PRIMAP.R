@@ -1,6 +1,20 @@
+# CURRENT VERSION OF THE SOURCE (as of July 2025) *******************************
+
+# SOURCE CONTENT : PRIMAP version 2.6.1
+
+# HOW TO UPDATE THIS SOURCE ?
+
+# link : https://zenodo.org/records/15016289 
+
+# In the "Files" section, download the following file :
+#  Guetschow_et_al_2025-PRIMAP-hist_v2.6.1_final_no_rounding_13-Mar-2025.csv
+
+
+# PREVIOUS VERSION OF THE SOURCE ***********************************************
+
 # SOURCE CONTENT : PRIMAP version 2.6
 
-# HOW TO UPDATE THIS SOURCE ? **************************************************
+# HOW TO UPDATE THIS SOURCE ?
 
 # link : https://zenodo.org/records/13752654
 
@@ -18,11 +32,11 @@ df_primap_countries <- read_xlsx("resources/nomenclatures.xlsx", "primap_countri
 
 # ------------------------------ LOAD SOURCE -----------------------------------
 
-df_primap_emissions_raw <- read_csv(paste0(local_path_sources, "/PRIMAP/Guetschow_et_al_2024a-PRIMAP-hist_v2.6_final_no_rounding_13-Sep-2024.csv"))
+df_primap_emissions_raw <- read_csv(paste0(local_path_sources, "/PRIMAP/Guetschow_et_al_2025-PRIMAP-hist_v2.6.1_final_no_rounding_13-Mar-2025.csv"))
 
 # ------------------------------ FORMATTING ------------------------------------
 
-# Step 1 : basic formatting and agregation to FIGARO country nomenclature
+# Step 1 : basic formatting and aggregation to FIGARO country nomenclature
 
 df_primap_emissions <- df_primap_emissions_raw %>%
   # Removing unnecessary information

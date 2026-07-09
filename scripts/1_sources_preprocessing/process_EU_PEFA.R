@@ -19,10 +19,8 @@
 #  time       =   all available categories
 
 # Then download the resulting dataset, with the following options :
+#  "SDMX-CSV 2.0" (to get the codes and labels in separated columns)
 #  "All selected dimensions"
-#  "SDMX-CSV"
-#  And in "Advanced settings", select "File format = SDMX-CSV 2.0"
-#    to make sure you get codes and labels in separated columns
 
 # The resulting file's name will typically be like : "estat_env_ac_pefasu_filtered_en.csv"
 

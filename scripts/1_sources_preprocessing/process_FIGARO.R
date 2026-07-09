@@ -15,7 +15,7 @@
 
 # ------------------------------ PARAMETERS ------------------------------------
 
-vc_figaro_years <- as.character(seq(2010, 2023))
+vc_figaro_years <- GLOBAL_estimation_years
 
 # ---------------------------- LOAD FUNCTION -----------------------------------
 

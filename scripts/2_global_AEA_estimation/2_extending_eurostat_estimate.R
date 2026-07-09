@@ -1,9 +1,3 @@
-
-# ----------------------------- PARAMETERS -------------------------------------
-
-last_eurostat_year <- 2022
-
-
 # ------------------------------------------------------------------------------
 # ---------------------------- LOADING SOURCES ---------------------------------
 # ------------------------------------------------------------------------------
@@ -11,7 +5,7 @@ last_eurostat_year <- 2022
 # AEAs estimated by EUROSTAT ---------------------------------------------------
 
 df_global_aea_estimated_by_eurostat <- read_rds(paste0(path_frmt_source, "/global_aea_estimated_by_eurostat.rds")) %>%
-  filter(time_period <= last_eurostat_year) %>%
+  filter(time_period <= GLOBAL_last_eurostat_year) %>%
   rename(obs = ghg_emission)
 
 # AEAs estimated in this project -----------------------------------------------
@@ -32,7 +26,7 @@ df_global_aea_estimated_by_eurostat_extended <- full_join(df_global_aea_estimate
   group_by(gas_type, emis_country, emis_industry) %>%
   mutate(ghg_emission = if_else(!is.na(obs),
                                 obs,
-                                estimate * sum(obs * (time_period == last_eurostat_year), na.rm = TRUE) / sum(estimate * (time_period == last_eurostat_year)))) %>%
+                                estimate * sum(obs * (time_period == GLOBAL_last_eurostat_year), na.rm = TRUE) / sum(estimate * (time_period == GLOBAL_last_eurostat_year)))) %>%
   ungroup()
 
 # Control 1 : no NAs
@@ -42,10 +36,10 @@ df_CTRL_eurostat_global_aea_extended_NA <- df_global_aea_estimated_by_eurostat_e
 # Control 2 : result = 0 in T+1 whereas the last observed value in T is non zero
 #  Result : a small glitch in NF3_SF6 / GB / O84 in 2023 ? but otherwise OK
 df_CTRL_eurostat_global_aea_extended_by_0 <- df_global_aea_estimated_by_eurostat_extended %>%
-  filter(time_period %in% c(last_eurostat_year, last_eurostat_year + 1)) %>%
+  filter(time_period %in% c(GLOBAL_last_eurostat_year, GLOBAL_last_eurostat_year + 1)) %>%
   arrange(gas_type, emis_country, emis_industry, time_period) %>%
   group_by(gas_type, emis_country, emis_industry) %>%
-  mutate(zero_extension = (time_period == last_eurostat_year + 1 & ghg_emission == 0 & lag(obs) > 0)) %>%
+  mutate(zero_extension = (time_period == GLOBAL_last_eurostat_year + 1 & ghg_emission == 0 & lag(obs) > 0)) %>%
   filter(any(zero_extension)) %>%
   ungroup()
 

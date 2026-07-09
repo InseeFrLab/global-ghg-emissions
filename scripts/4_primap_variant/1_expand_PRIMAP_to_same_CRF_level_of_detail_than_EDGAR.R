@@ -1,8 +1,3 @@
-# -------------------------------- PARAMETERS ----------------------------------
-
-vc_estimation_years <- as.character(seq(2010, 2023))
-
-
 # ------------------------------- NOMENCLATURES --------------------------------
 
 df_CRF_primap_vs_edgar <- read_xlsx("resources/CRF_primap_vs_edgar.xlsx", "CRF_primap_vs_edgar") %>%
@@ -25,14 +20,14 @@ df_CRF_primap_by_default <- read_xlsx("resources/CRF_primap_vs_edgar.xlsx", "def
 # ------------------------------------------------------------------------------
 
 df_primap_emissions <- read_rds(paste0(path_frmt_source, "/primap_emissions.rds")) %>%
-  filter(time_period %in% vc_estimation_years) %>%
+  filter(time_period %in% GLOBAL_estimation_years) %>%
   # filtering to only the countries and ipcc categories strictly necessary
   filter(emis_country %in% vc_figaro_countries,
          category %in% vc_usefull_primap_categories_excl_2 |
            (gas_type %in% c("HFC_CO2E", "PFC_CO2E", "NF3_SF6_CO2E") & category == "2"))
 
 df_edgar_emissions <- read_rds(paste0(path_frmt_source, "/edgar_emissions.rds")) %>%
-  filter(time_period %in% vc_estimation_years)
+  filter(time_period %in% GLOBAL_estimation_years)
 
 
 # ------------------------------------------------------------------------------

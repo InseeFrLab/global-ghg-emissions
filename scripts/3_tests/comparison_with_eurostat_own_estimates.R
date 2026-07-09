@@ -1,8 +1,3 @@
-# ---------------------------- PARAMETERS --------------------------------------
-
-vc_estimation_years <- as.character(seq(2010, 2023))
-
-
 # --------------------------- NOMENCLATURES ------------------------------------
 
 df_countries <- read_xlsx("resources/nomenclatures.xlsx", "figaro_countries") %>%

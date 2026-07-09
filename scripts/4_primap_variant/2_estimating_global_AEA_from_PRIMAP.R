@@ -1,9 +1,3 @@
-
-# -------------------------------- PARAMETERS ----------------------------------
-
-vc_estimation_years <- as.character(seq(2010, 2023))
-
-
 # ------------------------------- NOMENCLATURES --------------------------------
 
 df_countries <- read_xlsx("resources/nomenclatures.xlsx", "figaro_countries") %>%
@@ -101,7 +95,7 @@ df_ipcc_emissions <- bind_rows(df_edgar_emissions %>%
 # Split HH vs industries
 df_ipcc_emissions_HH_vs_industries <- df_ipcc_emissions %>%
   filter(emis_country %in% vc_aea_estimation_countries,
-         time_period %in% vc_estimation_years) %>%
+         time_period %in% GLOBAL_estimation_years) %>%
   # Non country specific HH coefficients 
   left_join(df_HH_global_coeff %>%
               filter(!is.na(HH_coeff)) %>%
@@ -235,7 +229,7 @@ df_estimated_aea_a64_before_air_sea_transp <- df_estimated_aea_industries %>%
 #  Comes as a complement (not a replacement) to H50 emissions from 1.A.3.d (inner navigation only)
 #  Here we make an assumption : years not covered in the OECD dataset are modelled after year 2019 (= fixed structure)
 
-vc_oecd_maritime_transport_missing_years <- vc_estimation_years[! vc_estimation_years %in% unique(df_oecd_maritime_transport$time_period)]
+vc_oecd_maritime_transport_missing_years <- GLOBAL_estimation_years[! GLOBAL_estimation_years %in% unique(df_oecd_maritime_transport$time_period)]
 
 df_oecd_maritime_transport_missing_years <- df_oecd_maritime_transport %>%
   filter(time_period == "2019") %>%
@@ -251,7 +245,7 @@ df_H50_international <- df_ipcc_emissions %>%
   # World total "marine bunker" in EDGAR
   filter(scenario == "EDGAR",
          emis_country == "EDGAR_SEA", gas_type == "CO2",
-         time_period %in% vc_estimation_years) %>%
+         time_period %in% GLOBAL_estimation_years) %>%
   select(time_period, global_emission = ghg_emission) %>%
   # adding the OECD table
   left_join(df_oecd_maritime_transport_all_years, by = "time_period") %>%
@@ -325,7 +319,7 @@ df_incomplete_aea <- df_estimated_aea %>%
 # AEAs fully available from Eurostat
 df_complete_eurostat_aea <- df_eurostat_official_aea %>%
   filter(emis_country %in% vc_complete_eurostat_aea,
-         time_period %in% vc_estimation_years) %>%
+         time_period %in% GLOBAL_estimation_years) %>%
   #  We put 'U' to zero, as in Eurostat's own estimates
   mutate(ghg_emission = if_else(emis_industry == "U", 0, ghg_emission))
 
@@ -339,7 +333,7 @@ df_global_aea <- bind_rows(df_complete_eurostat_aea %>%
                            df_incomplete_aea,
                            df_fully_estimated_aea,
                            df_gb_official_aea %>%
-                             filter(time_period %in% vc_estimation_years) %>%
+                             filter(time_period %in% GLOBAL_estimation_years) %>%
                              expand_grid(scenario = c("EDGAR", "HISTCR", "HISTTP"))) %>%
   relocate(scenario)
 

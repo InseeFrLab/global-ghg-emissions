@@ -1,7 +1,7 @@
 
 # ----------------------------- PARAMETERS -------------------------------------
 
-last_eurostat_year <- 2021
+last_eurostat_year <- 2022
 
 
 # ------------------------------------------------------------------------------
@@ -40,7 +40,7 @@ df_CTRL_eurostat_global_aea_extended_NA <- df_global_aea_estimated_by_eurostat_e
   filter(is.na(ghg_emission), estimate > 0.001)
 
 # Control 2 : result = 0 in T+1 whereas the last observed value in T is non zero
-#  Result : a small glitch in PFC_CO2E / FR / HH in 2022 ? but otherwise OK
+#  Result : a small glitch in NF3_SF6 / GB / O84 in 2023 ? but otherwise OK
 df_CTRL_eurostat_global_aea_extended_by_0 <- df_global_aea_estimated_by_eurostat_extended %>%
   filter(time_period %in% c(last_eurostat_year, last_eurostat_year + 1)) %>%
   arrange(gas_type, emis_country, emis_industry, time_period) %>%

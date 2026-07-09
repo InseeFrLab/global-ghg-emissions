@@ -1,6 +1,6 @@
 # -------------------------------- PARAMETERS ----------------------------------
 
-vc_estimation_years <- as.character(seq(2010, 2022))
+vc_estimation_years <- as.character(seq(2010, 2023))
 
 
 # ------------------------------- NOMENCLATURES --------------------------------

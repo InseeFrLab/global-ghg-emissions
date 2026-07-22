@@ -25,7 +25,7 @@ load_figaro_industry_output_year_y <- function(year_y) {
   print(paste0("Loading and formatting FIGARO IND x IND year ", year_y))
   
   # Load from csv
-  df_IOT_ind_by_ind_raw <- read.csv2(paste0(local_path_sources, "/FIGARO/flatfile_eu-ic-io_ind-by-ind_25ed_", year_y, ".csv"), sep=",")
+  df_IOT_ind_by_ind_raw <- read.csv2(paste0(local_path_sources, "/FIGARO/flatfile_eu-ic-io_ind-by-ind_26ed_", year_y, ".csv"), sep=",")
   
   # Formatting
   df_IOT_ind_by_ind <- df_IOT_ind_by_ind_raw %>%

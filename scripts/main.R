@@ -24,8 +24,8 @@ source("scripts/data_paths.R")
 
 # 4. Main parameters -----------------------------------------------------------
 
-GLOBAL_estimation_years <- as.character(seq(2010, 2023))
-GLOBAL_last_eurostat_year <- 2022
+GLOBAL_estimation_years <- as.character(seq(2010, 2024))
+GLOBAL_last_eurostat_year <- 2023
 
 
 # 5. Sources pre-processing ----------------------------------------------------

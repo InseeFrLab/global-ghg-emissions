@@ -58,3 +58,4 @@ df_EU27_pefa_use_P14_P17 <- df_EU27_pefa_use_P14_P17_raw %>%
 # ---------------------------------- SAVE --------------------------------------
 
 write_rds(df_EU27_pefa_use_P14_P17, paste0(path_frmt_source, "/EU27_pefa_use_P14_P17.rds"))
+

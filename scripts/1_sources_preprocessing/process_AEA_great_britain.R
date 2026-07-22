@@ -23,6 +23,8 @@
 vc_gas_types_detailled_2025_June_version <- c("CO2", "CH4", "N2O", "HFC", "PFC", "NF3", "SF6")
 vc_xlsx_ranges_2025_June_version <- c("AA7:FC42", "AA8:FC43", "AA8:FC43", "AA8:FC43", "AA8:FC43", "AA8:FC43", "AA8:FC43")
 
+vc_gas_types_detailled_2026_version <- c("CO2", "CH4", "N2O", "HFC", "PFC", "SF6", "NF3")
+vc_xlsx_ranges_2026_version <- rep("AA7:FC43", 7)
 # vc_gas_types_detailled_2024_October_version <- c("Co2", "CH4", "N2O", "HFC", "PFC", "NF3", "SF6") # only difference was the lowercase 'o' in Co2
 
 ch4_gwp_gb_official_aea <- 28
@@ -81,8 +83,14 @@ load_gb_official_aea_from_xlsx_2024_October_version <- function(gas_type_g) {
 
 # ------------------------------- LOAD CALL ------------------------------------
 
-df_gb_official_aea_raw <- map2(vc_gas_types_detailled_2025_June_version,
-                               vc_xlsx_ranges_2025_June_version,
+# df_gb_official_aea_raw <- map2(vc_gas_types_detailled_2025_June_version,
+#                                vc_xlsx_ranges_2025_June_version,
+#                                load_gb_official_aea_from_xlsx_2025_June_version) %>%
+#   list_rbind()
+
+
+df_gb_official_aea_raw <- map2(vc_gas_types_detailled_2026_version,
+                               vc_xlsx_ranges_2026_version,
                                load_gb_official_aea_from_xlsx_2025_June_version) %>%
   list_rbind()
 

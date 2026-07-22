@@ -26,7 +26,7 @@ df_oecd_figaro_codes_countries <- read_xlsx("resources/nomenclatures.xlsx", "fig
 
 # ------------------------------ LOAD SOURCE -----------------------------------
 
-df_oecd_maritime_transport_raw <- read_csv(paste0(local_path_sources, "/OECD_maritime_transport/OECD_maritime_transport_download_18_07_2025.csv"))
+df_oecd_maritime_transport_raw <- read_csv(paste0(local_path_sources, "/OECD_maritime_transport/OECD_maritime_transport_download_20_07_2026.csv"))
 
 # ------------------------------ FORMATTING ------------------------------------
 

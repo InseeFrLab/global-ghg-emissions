@@ -32,7 +32,7 @@ df_primap_countries <- read_xlsx("resources/nomenclatures.xlsx", "primap_countri
 
 # ------------------------------ LOAD SOURCE -----------------------------------
 
-df_primap_emissions_raw <- read_csv(paste0(local_path_sources, "/PRIMAP/Guetschow_et_al_2025-PRIMAP-hist_v2.6.1_final_no_rounding_13-Mar-2025.csv"))
+df_primap_emissions_raw <- read_csv(paste0(local_path_sources, "/PRIMAP/Guetschow_et_al_2025a-PRIMAP-hist_v2.7_final_no_rounding_22-Aug-2025.csv"))
 
 # ------------------------------ FORMATTING ------------------------------------
 

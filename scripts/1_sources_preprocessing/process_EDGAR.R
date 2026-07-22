@@ -37,13 +37,13 @@ df_edgar_countries <- read_xlsx("resources/nomenclatures.xlsx", "edgar_countries
 
 # ------------------------------ LOAD SOURCE -----------------------------------
 
-df_edgar_emissions_CO2 <- read_xlsx(paste0(local_path_sources, "/EDGAR/IEA_EDGAR_CO2_1970_2023.xlsx"),
+df_edgar_emissions_CO2 <- read_xlsx(paste0(local_path_sources, "/EDGAR/IEA_EDGAR_CO2_1970_2024.xlsx"),
                                     sheet = "IPCC 2006", skip = 9)
-df_edgar_emissions_CH4 <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_CH4_1970_2023.xlsx"),
+df_edgar_emissions_CH4 <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_CH4_1970_2024.xlsx"),
                                     sheet = "IPCC 2006", skip = 9)
-df_edgar_emissions_N2O <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_N2O_1970_2023.xlsx"),
+df_edgar_emissions_N2O <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_N2O_1970_2024.xlsx"),
                                     sheet = "IPCC 2006", skip = 9)
-df_edgar_emissions_GF <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_AR5g_F-gases_1990_2023.xlsx"),
+df_edgar_emissions_GF <- read_xlsx(paste0(local_path_sources, "/EDGAR/EDGAR_AR5g_F-gases_1990_2024.xlsx"),
                                    sheet = "IPCC 2006", skip = 9)
 
 df_edgar_emissions_raw <- bind_rows(df_edgar_emissions_CO2,

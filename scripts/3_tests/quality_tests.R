@@ -81,6 +81,32 @@ df_diff_aea_vs_edgar <- df_comp_aea_vs_edgar %>%
 if(nrow(df_diff_aea_vs_edgar)) stop(paste0(nrow(df_diff_aea_vs_edgar), " rows where AEA and EDGAR total emissions differ"))
 
 
+# ------------------------- NO NEGATIVE EMISSIONS ------------------------------
+
+# Emissions cannot be negative. The replication nevertheless carries a known
+# stock of negative cells, heavily concentrated on branch H50 : international
+# maritime bunkers are allocated by difference, without a positivity floor.
+# See docs/diagnostic_p26/ for the full diagnostic.
+
+# The threshold below is a RATCHET : it does not block the current campaign,
+# but it forbids any aggravation. Lower it as cells get fixed, down to 0.
+
+KNOWN_NEGATIVE_CELLS <- 95   # millesime 2026_07, of which 82 on branch H50
+
+df_negative_emissions <- df_global_aea %>% filter(ghg_emission < 0)
+
+if(nrow(df_negative_emissions) > KNOWN_NEGATIVE_CELLS) {
+  stop(paste0(nrow(df_negative_emissions), " negative emissions in the replication, against ",
+              KNOWN_NEGATIVE_CELLS, " known at millesime 2026_07"))
+}
+
+if(nrow(df_negative_emissions) > 0) {
+  message(paste0(nrow(df_negative_emissions),
+                 " negative emissions in the replication (known debt, ticket p27) :"))
+  print(as.data.frame(count(df_negative_emissions, emis_industry, sort = TRUE)))
+}
+
+
 # ----------------------------- OTHER TESTS ... --------------------------------
 
 # There are certainly other useful tests to write ...

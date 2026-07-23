@@ -1,31 +1,38 @@
-# CURRENT VERSION OF THE SOURCE (as of July 2025) *******************************
+# CURRENT VERSION OF THE SOURCE (as of July 2026) ******************************
 
-# SOURCE CONTENT : EDGAR GHG 2024 database
-
-# HOW TO UPDATE THIS SOURCE ?
-
-# link : https://edgar.jrc.ec.europa.eu/dataset_ghg2024 
-
-# In "Annual totals by sector and country (1970-2023)", download the following files (.xlsx) :
-# - EDGAR CH4
-# - IEA-EDGAR CO2
-# - EDGAR F-gases grouped in CO2eq
-# - EDGAR N2O
-
-
-# PREVIOUS VERSION OF THE SOURCE ***********************************************
-
-# SOURCE CONTENT : EDGAR 8.0 database
+# SOURCE CONTENT : EDGAR_2025_GHG database, 2025 release, coverage 1970-2024
 
 # HOW TO UPDATE THIS SOURCE ?
 
-# link : https://edgar.jrc.ec.europa.eu/dataset_ghg80
+# link : https://edgar.jrc.ec.europa.eu/dataset_ghg2025
 
-# In "Time series (1970-2022)", download the following files (.xlsx) :
-# - EDGAR CH4
-# - IEA-EDGAR CO2
-# - EDGAR F-gases
-# - EDGAR N2O
+# In "Annual totals by sector and country (1970-2024)", download the following files (.xlsx) :
+# - IEA-EDGAR CO2                    -> IEA_EDGAR_CO2_1970_2024.xlsx
+# - EDGAR CH4                        -> EDGAR_CH4_1970_2024.xlsx
+# - EDGAR N2O                        -> EDGAR_N2O_1970_2024.xlsx
+# - EDGAR F-gases grouped in CO2eq   -> EDGAR_AR5g_F-gases_1990_2024.xlsx
+
+# CAUTION 1 - heterogeneous coverage : the F-gases file starts in 1990, the
+#   three others in 1970. The bind_rows() below therefore leaves NAs over
+#   1970-1989 for F-gases, which the sum(na.rm = TRUE) of the aggregation
+#   converts into structural zeros rather than missing values.
+
+# CAUTION 2 - quality of the last year : in the 2025 release, IEA fuel
+#   combustion CO2 is surveyed up to 2023 only, 2024 being extended by a
+#   Fast-Track methodology. The last year is therefore of lower quality than
+#   the rest of the series.
+
+# CAUTION 3 - when updating, check the last year actually populated in the
+#   sheet before extending GLOBAL_estimation_years. File names carry a year
+#   range, but nothing guarantees the matching column is filled.
+
+
+# PREVIOUS VERSIONS OF THE SOURCE **********************************************
+
+# EDGAR_2024_GHG, coverage 1970-2023 : https://edgar.jrc.ec.europa.eu/dataset_ghg2024
+#   In "Annual totals by sector and country (1970-2023)".
+# EDGAR v8.0, coverage 1970-2022 : https://edgar.jrc.ec.europa.eu/dataset_ghg80
+#   In "Time series (1970-2022)", F-gases not grouped in CO2eq.
 
 # ******************************************************************************
 

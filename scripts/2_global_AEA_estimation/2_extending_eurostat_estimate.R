@@ -24,10 +24,37 @@ df_global_aea_estimated_by_eurostat_extended <- full_join(df_global_aea_estimate
                                                           by = join_by(gas_type, time_period, emis_country, emis_industry)) %>%
   arrange(gas_type, emis_country, emis_industry, time_period) %>%
   group_by(gas_type, emis_country, emis_industry) %>%
-  mutate(ghg_emission = if_else(!is.na(obs),
-                                obs,
-                                estimate * sum(obs * (time_period == GLOBAL_last_eurostat_year), na.rm = TRUE) / sum(estimate * (time_period == GLOBAL_last_eurostat_year)))) %>%
+  mutate(chain_numerator = sum(obs * (time_period == GLOBAL_last_eurostat_year), na.rm = TRUE),
+         chain_denominator = sum(estimate * (time_period == GLOBAL_last_eurostat_year)),
+         n_obs_base = sum(!is.na(obs) & time_period == GLOBAL_last_eurostat_year),
+         chained = if_else(!is.na(chain_denominator) & chain_denominator > 0,
+                           estimate * chain_numerator / chain_denominator,
+                           NA_real_),
+         ghg_emission = case_when(
+           !is.na(obs)                                   ~ obs,
+           n_obs_base != 1                               ~ NA_real_,
+           chain_numerator == 0                          ~ 0,
+           !is.na(chained) & chained * chain_numerator >= 0 ~ chained,
+           TRUE                                          ~ chain_numerator),
+         extension_mode = case_when(
+           !is.na(obs)                                   ~ "observed",
+           n_obs_base != 1                               ~ "dropped_no_base",
+           chain_numerator == 0                          ~ "zero_base",
+           !is.na(chained) & chained * chain_numerator >= 0 ~ "chained",
+           TRUE                                          ~ "carried_forward")) %>%
   ungroup()
+
+
+# Control 0 : mode d'obtention de chaque cellule des annees d'extension
+print(as.data.frame(df_global_aea_estimated_by_eurostat_extended %>%
+                      filter(as.integer(time_period) > GLOBAL_last_eurostat_year) %>%
+                      count(extension_mode)), row.names = FALSE)
+
+print(as.data.frame(df_global_aea_estimated_by_eurostat_extended %>%
+                      filter(extension_mode == "carried_forward", ghg_emission != 0) %>%
+                      arrange(desc(abs(ghg_emission))) %>%
+                      select(gas_type, time_period, emis_country, emis_industry, ghg_emission) %>%
+                      head(20)), row.names = FALSE)
 
 # Control 1 : no NAs
 df_CTRL_eurostat_global_aea_extended_NA <- df_global_aea_estimated_by_eurostat_extended %>%
@@ -53,7 +80,7 @@ df_CTRL_eurostat_global_aea_non_extended_series <- df_global_aea_estimated_by_eu
 # Final formatting
 df_global_aea_estimated_by_eurostat_extended <- df_global_aea_estimated_by_eurostat_extended %>%
   select(gas_type, time_period, emis_country, emis_industry, ghg_emission) %>%
-  mutate(ghg_emission = replace_na(ghg_emission, 0))
+  filter(!is.na(ghg_emission))
 
 
 # ----------------------------------- SAVE -------------------------------------

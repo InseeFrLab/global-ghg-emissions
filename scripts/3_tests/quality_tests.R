@@ -86,7 +86,7 @@ if(nrow(df_diff_aea_vs_edgar)) stop(paste0(nrow(df_diff_aea_vs_edgar), " rows wh
 # Emissions cannot be negative. The replication nevertheless carries a known
 # stock of negative cells, heavily concentrated on branch H50 : international
 # maritime bunkers are allocated by difference, without a positivity floor.
-# See docs/diagnostic_p26/ for the full diagnostic.
+# The full p26 diagnostic is maintained outside this repository
 
 # The threshold below is a RATCHET : it does not block the current campaign,
 # but it forbids any aggravation. Lower it as cells get fixed, down to 0.

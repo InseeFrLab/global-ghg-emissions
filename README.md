@@ -48,27 +48,24 @@ Users of the EDGAR data for those countries should contact the IEA at compliance
 if they wish to use them outside the terms of the CC-BY-NC-ND 4.0 licence,
 in particular if they wish to use them for commercial purposes.
 
-After the user has downloaded the sources and placed them in the
-suitable directories, the scripts go as follows :
+All instructions on how to run the code are included in the file `USER-MANUAL.md`
 
--   pre-processing of the sources (1 script per source) : to extract
-    only the relevant information from the source and format it in a
-    consistent way
+### 1.2. Purpose of the project
 
--   estimation of the global AEAs : this is the core of the program. The
-    logic is based on Eurostat's paper.
+Every year, Eurostat publishes estimates of the GHG footprint of EU countries, based on the FIGARO multi-regional input-output tables. Underlying those estimates are the global "Air Emission Accounts" developped by Eurostat. Eurostat does not publish those global Air Emission Accounts as a standalone product, but they can be recovered from the footprint results.
 
--   test of the output validity : to check that everything went well
+Therefore, **the first goal of the project is to increase the accessibility and transparency of the global Air Emission Accounts Eurostat has developped**. The code in this repo allows the user to :
+- Recover Eurostat's global Air Emission Accounts from their footprint results, using the script `process_global_AEA_estimated_by_eurostat.R`.
+- Get a better understanding of the way those Air Emissions are compiled, and possibily develop variants of them.
 
--   *[for information only]* comparison with Eurostat's own estimates :
-    to assess the quality of the replication job
+**The second goal of the project is simply to improve timeliness compared to Eurostat's own release.** Eurostat usually releases their footprint estimates relating to year T-2 towards the end of year T. However, the necessary inputs to estimate global Air Emission Accounts for year T-2, mainly FIGARO and EDGAR, are available earlier, around July of year T. Using the code in this repo, the user can therefore gain around 5 months in the overall process, and be able to estimate their own footprints relating to year T-2 as soon as FIGARO is available, rather than having to wait until the end of the year.
 
-### 1.2. Differences with Eurostat's own estimates
+### 1.3. Differences with Eurostat's own estimates
 
 We need to distinguish several groups of countries.
 
 For Switzerland (CH), Turkey (TR) and Norway (NO), the current program
-(as of January 2025) does not fully replicate Eurostat's paper. The AEAs
+(as of July 2026) does not fully replicate Eurostat's paper. The AEAs
 for those countries are fully estimated based on EDGAR, but the
 estimation is not put back in line with the partial AEAs that those
 countries report to Eurostat. This will be amended in a future version
@@ -95,7 +92,7 @@ versions may differ slightly for confidentiality reasons. As a
 consequence, the resulting emissions by NACE may also slightly differ
 between the two estimates.
 
-### 1.3. Comments on the methodology
+### 1.4. Comments on the methodology
 
 We can draw several lessons from the replication of Eurostat's
 methodology :
@@ -115,7 +112,7 @@ methodology :
     re-estimated for each year, although this would of course result in
     more volatile AEAs.
 
-## 2. Extensions
+## 2. Available extensions
 
 ### 2.1. Global AEAs based on PRIMAP
 

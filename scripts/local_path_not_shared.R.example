@@ -1,0 +1,24 @@
+#------------------------------------------------------------------------------#
+# Example of "local_path_not_shared.R" file
+#
+# This file is NOT shared on the GIT repository, because it is specific to
+# each user of the code. Each user must create their own version, named
+# exactly "local_path_not_shared.R" (without the ".example" extension), in
+# the "scripts/" folder of the repository.
+#
+# It is only expected to contain two declarations: the folder where you
+# stored the source data, and the folder where you want the results to be
+# written. ... and that's it.
+#
+# NB: on Windows, use forward slashes ("/") instead of backslashes ("\").
+#------------------------------------------------------------------------------#
+
+# Folder where the downloaded source data is stored
+# (see the user manual, section "Step 1: download the sources",
+#  for the expected folder structure and file names)
+local_path_sources <- "C:/my_folder/sources"
+
+# Folder where the results will be written
+# (the sub-folders "A. Formatted sources" and "B. Output" are created
+#  automatically by the program)
+local_path_output <- "C:/my_folder/output"
